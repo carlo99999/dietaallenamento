@@ -1,0 +1,106 @@
+:root {
+  --bg: #0f1115;
+  --surface: #181b22;
+  --surface-2: #20242d;
+  --border: #2a2f3a;
+  --text: #e6e8ec;
+  --muted: #9aa2b1;
+  --accent: #e23b3b; /* rosso "tatami" */
+  --accent-2: #3b82f6;
+  --good: #2faa5a;
+  --warn: #d99a2b;
+  --danger: #e23b3b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app { max-width: 760px; margin: 0 auto; padding: 0 14px 90px; }
+
+header.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg);
+  padding: 14px 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+header.topbar h1 { font-size: 18px; margin: 0; }
+header.topbar p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+
+nav.tabs {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  display: flex; justify-content: space-around;
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 6px 4px env(safe-area-inset-bottom);
+}
+nav.tabs button {
+  flex: 1; background: none; border: none; color: var(--muted);
+  font-size: 11px; padding: 6px 2px; cursor: pointer;
+}
+nav.tabs button.active { color: var(--accent); font-weight: 600; }
+nav.tabs button .ico { display: block; font-size: 18px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; margin: 12px 0;
+}
+.card h2 { margin: 0 0 10px; font-size: 16px; }
+.card h3 { margin: 14px 0 6px; font-size: 14px; color: var(--muted); }
+
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.spacer { flex: 1; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+
+.badge {
+  display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px;
+  background: var(--surface-2); color: var(--muted);
+}
+.badge.prio { background: rgba(226,59,59,.15); color: var(--accent); }
+.badge.ss { background: rgba(59,130,246,.15); color: var(--accent-2); }
+.badge.good { background: rgba(47,170,90,.15); color: var(--good); }
+.badge.warn { background: rgba(217,154,43,.18); color: var(--warn); }
+.badge.danger { background: rgba(226,59,59,.18); color: var(--danger); }
+
+input, select, textarea {
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 9px 10px; font-size: 14px; width: 100%;
+}
+label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+.field { margin-bottom: 10px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+button.btn {
+  background: var(--accent); color: white; border: none;
+  border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+button.btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+button.btn:disabled { opacity: .5; cursor: default; }
+button.link { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 12px; }
+
+.stat { text-align: center; flex: 1; }
+.stat .big { font-size: 26px; font-weight: 700; }
+.stat .lbl { font-size: 11px; color: var(--muted); }
+
+.bar-track { background: var(--surface-2); border-radius: 6px; height: 10px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent-2); }
+
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+ul.clean { margin: 6px 0; padding-left: 18px; }
+ul.clean li { margin: 3px 0; font-size: 13px; }
+.alert { padding: 10px; border-radius: 8px; margin: 8px 0; font-size: 13px; }
+.alert.good { background: rgba(47,170,90,.12); }
+.alert.warn { background: rgba(217,154,43,.14); }
+.alert.danger { background: rgba(226,59,59,.14); }
+.sparkline { display: flex; align-items: flex-end; gap: 2px; height: 60px; }
+.sparkline .col { flex: 1; background: var(--accent-2); border-radius: 2px 2px 0 0; min-height: 2px; }
