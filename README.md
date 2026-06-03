@@ -55,11 +55,34 @@ Apri http://localhost:5173. Il frontend chiama il backend via proxy Vite (`/api`
 Il dev server Vite è esposto sulla rete locale (`host: true`). Dal telefono apri
 `http://<IP-del-tuo-PC>:5173` (stessa rete Wi-Fi). Il proxy inoltra le chiamate al backend.
 
+## Deploy (Railway)
+
+App live: **https://dieta-app-production.up.railway.app**
+
+L'app è un **singolo servizio** Railway: il `Dockerfile` (multi-stage) builda il
+frontend e lo fa servire dal backend FastAPI. Il database è un **Postgres**
+gestito da Railway; `DATABASE_URL` sul servizio è un reference a `${{Postgres.DATABASE_URL}}`.
+
+### Re-deploy
+
+Dalla root del progetto (autenticati con `railway login`):
+
+```bash
+railway up --service dieta-app        # carica il codice locale e ribuilda
+```
+
+### Auto-deploy da GitHub (opzionale)
+
+Il collegamento GitHub→Railway va abilitato dalla **dashboard** Railway
+(Settings → Source → Connect Repo `carlo99999/dietaallenamento`), perché richiede
+l'autorizzazione OAuth dell'app GitHub di Railway. Una volta connesso, ogni
+`git push` su `main` farà partire un deploy automatico.
+
 ## Test
 
 ```bash
 cd backend
-.venv/bin/python -m pytest -q     # 8 test API
+.venv/bin/python -m pytest -q     # 6 test API
 ```
 
 ```bash
